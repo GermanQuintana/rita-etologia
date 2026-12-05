@@ -45,7 +45,7 @@ npm start                         # http://localhost:4173
 npm test                          # 25 tests en escritorio y en móvil
 ```
 
-Los tests comprueban la intro, la apertura y el cierre de cada sección, los enlaces directos, la guía de motivos, el glosario, los filtros del currículum, el formulario, que no haya errores ni desbordes, y que todos los archivos citados existan. También se ejecutan en GitHub en cada cambio.
+Los tests comprueban la intro, la apertura y el cierre de cada sección, los enlaces directos, la guía de motivos, el glosario, los filtros del currículum, el formulario, que no haya errores ni desbordes, y que todos los archivos citados existan. También se ejecutan en GitHub en cada cambio y, si pasan, la web se publica sola (la rama `gh-pages` es una copia de `main` que sirve GitHub Pages).
 
 ## Antes de usarla como web oficial
 
