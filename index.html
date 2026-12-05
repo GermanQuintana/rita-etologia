@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rita Etología · Rita Campos, veterinaria etóloga</title>
+<meta name="description" content="Rita Campos, veterinaria etóloga. Medicina del comportamiento para perros y gatos en Galicia, a domicilio y online. Miembro del GEMCA de AVEPA.">
+<!-- Propuesta de web, pendiente de que Rita decida usarla. Quitar esta línea para que Google la indexe. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Rita Etología · Medicina del comportamiento">
+<meta property="og:description" content="Etología clínica veterinaria para perros y gatos con problemas de conducta. Galicia, a domicilio y online.">
+<meta property="og:url" content="https://germanquintana.github.io/rita-etologia/">
+<meta property="og:image" content="https://germanquintana.github.io/rita-etologia/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/nariz.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<noscript><p class="nojs">Esta web necesita JavaScript para mostrar sus secciones. Puedes escribir a <a href="mailto:ritaetologia@gmail.com">ritaetologia@gmail.com</a> o llamar al <a href="tel:+34662456737">662 456 737</a>.</p></noscript>
+
+
+<main id="stage">
+  <canvas id="fx"></canvas>
+  <div class="vign"></div>
+  <div class="lens-wrap" id="lensWrap">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="r1" cx="100" cy="100" r="92" pathLength="1000"/>
+      <g class="ticks" id="ticks"></g>
+      <circle class="arc" id="arc" cx="100" cy="100" r="96" pathLength="1000" style="stroke-dashoffset:0"/>
+      <defs><path id="op" d="M100,100 m-101,0 a101,101 0 1,1 202,0 a101,101 0 1,1 -202,0"/></defs>
+      <g class="otext"><text><textPath href="#op">olfato       oído       vista       emoción       aprendizaje       bienestar       olfato       oído       vista       emoción       aprendizaje       bienestar</textPath></text></g>
+    </svg>
+    <div class="lens" id="lens">
+      <img data-k="nariz" src="assets/img/nariz.webp" width="800" height="800" decoding="async" alt="">
+      <img data-k="oreja_gato" src="assets/img/oreja-gato.webp" width="800" height="800" decoding="async" alt="">
+      <img data-k="perfil_perro" src="assets/img/perfil-perro.webp" width="800" height="800" decoding="async" alt="">
+      <img data-k="ojo_gato" src="assets/img/ojo-gato.webp" width="800" height="800" decoding="async" alt="">
+      <img data-k="ojo_perro" src="assets/img/ojo-perro.webp" width="800" height="800" decoding="async" alt="">
+    </div>
+    <div class="introtitle" id="introTitle"><p><span>Percibir,</span><span>sentir,</span><span>comportarse.</span></p></div>
+  </div>
+
+  <div class="sense l" aria-hidden="true">
+    <span class="n swap" id="sN"></span>
+    <span class="w swap" id="sW">Percibir</span>
+    <span class="sp swap" id="sSp">Canis familiaris, Felis catus</span>
+  </div>
+  <div class="sense r" aria-hidden="true">
+    <ul class="data swap" id="sD"></ul>
+    <p class="q swap" id="sQ"></p>
+  </div>
+  <div class="counter" id="counter"><span>Olfato</span><span>Oído</span><span>Vista</span></div>
+  <button class="skip" id="skip">Saltar intro</button>
+
+  <div class="duo" id="duo" aria-hidden="true">
+    <div class="float"><div class="halo"></div><img src="assets/img/duo.webp" width="644" height="800" decoding="async" alt=""><div class="shadow"></div></div>
+  </div>
+
+  <div class="ui">
+    <div class="corner tl">
+      <button class="logo" data-home aria-label="Rita Etología, inicio">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" stroke="#ece4d6" stroke-opacity=".35"/>
+          <path d="M9 24c4.5-7 9.5-10.5 15-10.5S34.5 17 39 24c-4.5 7-9.5 10.5-15 10.5S13.5 31 9 24Z" stroke="#ece4d6" stroke-width="1.1"/>
+          <ellipse cx="24" cy="24" rx="2.6" ry="7.2" fill="#d9a25f"/>
+          <path d="M24 4v3M24 41v3M4 24h3M41 24h3" stroke="#d9a25f" stroke-width="1"/>
+        </svg>
+        <span><b>Rita Etología</b><small>Medicina del comportamiento</small></span>
+      </button>
+    </div>
+    <div class="corner tr">
+      <a class="lnk" href="https://ritaetologia.wordpress.com/" target="_blank" rel="noopener">Blog</a>
+      <a class="lnk" href="https://www.facebook.com/ritaetologia" target="_blank" rel="noopener">Facebook</a>
+      <button class="btn solid" data-open="contacto">Pedir consulta</button>
+      <button class="btn menuBtn" id="menuBtn">Menú</button>
+    </div>
+
+    <nav class="edge left" aria-label="Para tutores">
+      <span class="cap">Para las familias</span>
+      <button class="nav" data-open="servicios"><span class="bar"></span>Servicios</button>
+      <button class="nav" data-open="consultar"><span class="bar"></span>¿Cuándo consultar?</button>
+      <button class="nav" data-open="metodos"><span class="bar"></span>Métodos y técnicas</button>
+      <button class="nav" data-open="sentidos"><span class="bar"></span>Cómo perciben</button>
+      <button class="nav" data-open="lecturas"><span class="bar"></span>Artículos y blog</button>
+    </nav>
+    <nav class="edge right" aria-label="Sobre Rita">
+      <span class="cap">La etóloga</span>
+      <button class="nav" data-open="rita"><span class="bar"></span>Rita Campos</button>
+      <button class="nav" data-open="trayectoria"><span class="bar"></span>Trayectoria</button>
+      <button class="nav" data-open="gemca"><span class="bar"></span>Especialidad y GEMCA</button>
+      <button class="nav" data-open="proximo"><span class="bar"></span>Próximamente</button>
+      <button class="nav" data-open="contacto"><span class="bar"></span>Contacto</button>
+    </nav>
+
+    <div class="headline">
+      <h1>Lo que perciben explica lo que hacen.</h1>
+      <p>Etología clínica veterinaria para perros y gatos con problemas de conducta. Diagnóstico, tratamiento y prevención, con base científica y métodos amables.</p>
+      <div class="cta"><button class="btn" data-open="consultar">¿Necesito una etóloga?</button></div>
+    </div>
+    <div class="corner bl">En toda Galicia, a domicilio y online<br><a class="lnk" href="mailto:ritaetologia@gmail.com">ritaetologia@gmail.com</a></div>
+    <div class="corner br"><button class="gem" data-open="gemca"><span>Miembro del GEMCA,<br>grupo de especialidad de AVEPA</span><span class="seal">G</span></button></div>
+    <button class="replay" id="replay">Repetir intro</button>
+    <div class="mobilebar"><button class="btn" data-open="consultar">¿Cuándo consultar?</button><button class="btn solid" data-open="contacto">Pedir consulta</button></div>
+  </div>
+</main>
+
+<div class="mmenu" id="mmenu">
+  <button class="close x2" id="mClose">Cerrar <i></i></button>
+  <div id="mItems"></div>
+  <p class="contact">ritaetologia@gmail.com<br>662 456 737<br>En toda Galicia, a domicilio y online</p>
+</div>
+
+<!-- SERVICIOS -->
+<section class="panel" tabindex="-1" id="p-servicios" data-title="Servicios" aria-label="Servicios">
+  <div class="top"><span class="where">Servicios</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">A domicilio y online, en toda Galicia.</div>
+      <div><h2>Qué hago por vosotros</h2>
+      <p class="lead">Un problema de conducta casi nunca es «mala educación». Detrás suele haber miedo, ansiedad, dolor o necesidades sin cubrir. Mi trabajo es entender la causa y diseñar un plan realista para vuestra casa.</p></div></div>
+    <div class="row"><div class="m">Lo que ofrezco<small>Cada servicio enlaza a su página en ritaetologia.com.</small></div>
+      <ul class="svc">
+        <li><h3>Consulta de etología clínica</h3><div><p>Diagnóstico y tratamiento de problemas de conducta en perros y gatos: historia completa, observación del animal en su entorno, descarte de causas médicas y un plan de tratamiento por escrito.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/consulta-de-etolog%C3%ADa-cl%C3%ADnica">Más sobre la consulta</a></div></li>
+        <li><h3>Modificación de conducta</h3><div><p>Sesiones prácticas para aplicar el plan: desensibilización y contracondicionamiento, entrenamiento de conductas alternativas y ajustes del entorno, siempre con refuerzo positivo.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/modificaci%C3%B3n-de-conducta">Más sobre las sesiones</a></div></li>
+        <li><h3>Educación canina</h3><div><p>Normas que hacen más fácil vivir juntos, desde la iniciación hasta la obediencia básica completa. Se trabaja en el entorno cotidiano del perro, que es donde mejor aprende.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/educaci%C3%B3n-canina">Más sobre educación canina</a></div></li>
+        <li><h3>Clases para cachorros</h3><div><p>En grupo o individuales. El periodo sensible de socialización es la mejor ventana para prevenir miedos: exposición controlada, juego adecuado y herramientas para la familia.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/clases-para-cachorros-en-grupo-e-individuales/c%C3%B3mo-apuntaros">Cómo apuntarse</a></div></li>
+        <li><h3>Elección del perro o gato</h3><div><p>Ayuda para elegir al compañero que encaja con vuestra forma de vivir, vuestra casa y lo que esperáis de él. La prevención empieza antes de que llegue.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/asesoramiento-en-la-elecci%C3%B3n-del-perro-o-gato">Más sobre el asesoramiento</a></div></li>
+        <li><h3>Adaptación al hogar</h3><div><p>Pautas para las primeras semanas: espacios, rutinas, presentación a otros animales o a los niños, y cómo detectar a tiempo las señales de estrés.</p><a class="go inl" target="_blank" rel="noopener" href="https://www.ritaetologia.com/servicios/asesoramiento-en-la-adaptaci%C3%B3n-al-hogar">Más sobre la adaptación</a></div></li>
+      </ul></div>
+    <div class="row"><div class="m">Cómo es el proceso<small>La medicina del comportamiento es medicina: primero se diagnostica, después se trata.</small></div>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Contacto</h3><p>Me escribes o me llamas y me cuentas qué pasa. Si tienes vídeos del problema, mejor todavía.</p></li>
+        <li><span class="num">2</span><h3>Primera consulta</h3><p>A domicilio o en línea: historia conductual y médica, rutinas, entorno y observación del animal.</p></li>
+        <li><span class="num">3</span><h3>Diagnóstico y plan</h3><p>Diagnóstico diferencial, incluidas las causas orgánicas, en coordinación con vuestro veterinario. Plan de manejo, modificación de conducta y, si hace falta, tratamiento médico.</p></li>
+        <li><span class="num">4</span><h3>Seguimiento</h3><p>Revisiones para medir el progreso y ajustar el plan. Cambiar una conducta lleva tiempo y acompañamiento.</p></li>
+      </ol></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- CONSULTAR -->
+<section class="panel" tabindex="-1" id="p-consultar" data-title="¿Cuándo consultar?" aria-label="¿Cuándo consultar?">
+  <div class="top"><span class="where">¿Cuándo consultar?</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Una guía para orientarse, no un diagnóstico.</div>
+      <div><h2>¿Le pasa algo?</h2>
+      <p class="lead">Elige lo que más se parece a vuestra situación y verás qué puede haber detrás, qué hacer mientras tanto y qué conviene evitar.</p></div></div>
+    <div class="row"><div class="m">Motivos de consulta frecuentes</div>
+      <div class="concern"><ul class="qlist" id="qlist"></ul><div class="answer" id="answer" aria-live="polite"></div></div></div>
+    <figure class="bleed"><img src="assets/img/ojo-perro.webp" width="800" height="800" loading="lazy" decoding="async" alt="Ojo de perro en primer plano"><figcaption>Observar antes de intervenir.</figcaption></figure>
+    <div class="row"><div class="m">Dos reglas de oro</div>
+      <div><p class="p">Antes de llamar «problema de comportamiento» a una conducta hay que descartar <strong>dolor y enfermedad</strong>. Un problema de piel, digestivo, articular, endocrino o neurológico puede manifestarse como irritabilidad, miedo o hacer pis fuera de sitio. Por eso la etología clínica la ejerce un veterinario: puede valorar la parte médica, coordinarse con vuestra clínica y prescribir cuando hace falta.</p>
+      <p class="p"><strong>El castigo no enseña qué hacer</strong> y puede aumentar el miedo y la agresividad. Trabajamos con refuerzo y con el bienestar del animal en el centro.</p></div></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- METODOS -->
+<section class="panel" tabindex="-1" id="p-metodos" data-title="Métodos y técnicas" aria-label="Métodos y técnicas">
+  <div class="top"><span class="where">Métodos y técnicas</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Glosario técnico, explicado para las familias.</div>
+      <div><h2>Cómo trabajo</h2>
+      <p class="lead">Métodos basados en la ciencia del aprendizaje y en el bienestar animal. Estas son las herramientas en las que Rita se ha formado, qué significan y para qué sirven.</p></div></div>
+    <div class="row"><div class="m">Toca un método para ver qué es, para quién está indicado y dónde se formó Rita.</div><div class="gloss" id="gloss"></div></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- SENTIDOS -->
+<section class="panel" tabindex="-1" id="p-sentidos" data-title="Cómo perciben" aria-label="Cómo perciben">
+  <div class="top"><span class="where">Cómo perciben</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Etología sensorial.</div>
+      <div><h2>Su mundo no es el tuyo</h2>
+      <p class="lead">Perros y gatos viven en un universo sensorial distinto al nuestro. Entenderlo explica muchos miedos, reacciones y «manías», y orienta el tratamiento.</p></div></div>
+    <div class="row" style="grid-template-columns:1fr"><div class="sensegrid">
+      <article class="sense-c"><div class="img"><img src="assets/img/nariz.webp" width="800" height="800" loading="lazy" decoding="async" alt="Nariz de perro en primer plano"></div>
+        <h3>Olfato</h3><p class="what">Huele en capas lo que nosotros ni detectamos.</p>
+        <div class="meter"><div class="m"><span>Perro</span><span class="track"><span class="fill" style="--w:100%"></span></span><span>~300 millones</span></div><div class="m"><span>Humano</span><span class="track"><span class="fill h" style="--w:2%"></span></span><span>~6 millones</span></div><p class="cap">Receptores olfativos, orden de magnitud</p></div>
+        <ul><li>El órgano vomeronasal detecta feromonas; en el gato se ve en la mueca de Flehmen.</li><li>Los paseos de olfateo y los juguetes de búsqueda reducen el estrés y el aburrimiento.</li><li>Los cambios de olor en casa pueden desencadenar marcaje en gatos.</li></ul>
+        <a class="more inl" href="https://www.ritaetologia.com/art%C3%ADculos/juguetes-interactivos" target="_blank" rel="noopener">Artículo sobre juguetes interactivos</a></article>
+      <article class="sense-c"><div class="img"><img src="assets/img/oreja-gato.webp" width="800" height="800" loading="lazy" decoding="async" alt="Oreja de gato a contraluz"></div>
+        <h3>Oído</h3><p class="what">Oye ultrasonidos que para nosotros no existen.</p>
+        <div class="meter"><div class="m"><span>Gato</span><span class="track"><span class="fill" style="--w:100%"></span></span><span>~85 kHz</span></div><div class="m"><span>Perro</span><span class="track"><span class="fill" style="--w:53%"></span></span><span>~45 kHz</span></div><div class="m"><span>Humano</span><span class="track"><span class="fill h" style="--w:24%"></span></span><span>~20 kHz</span></div><p class="cap">Límite superior de audición</p></div>
+        <ul><li>Petardos y tormentas son mucho más intensos para ellos; las fobias a ruidos son un motivo de consulta muy frecuente.</li><li>Aparatos que nos parecen silenciosos pueden molestarles.</li><li>La posición de las orejas también es lenguaje corporal.</li></ul>
+        <a class="more inl" href="https://www.ritaetologia.com/art%C3%ADculos/miedos-y-fobias-a-ruidos" target="_blank" rel="noopener">Artículo sobre miedos y fobias a ruidos</a></article>
+      <article class="sense-c"><div class="img"><img src="assets/img/ojo-gato.webp" width="800" height="800" loading="lazy" decoding="async" alt="Ojo de gato en primer plano"></div>
+        <h3>Vista</h3><p class="what">Ve en la penumbra y capta el mínimo movimiento.</p>
+        <div class="meter"><div class="m"><span>Penumbra</span><span class="track"><span class="fill" style="--w:92%"></span></span><span>alta</span></div><div class="m"><span>Color</span><span class="track"><span class="fill" style="--w:45%"></span></span><span>dos tipos de conos</span></div><div class="m"><span>Detalle</span><span class="track"><span class="fill h" style="--w:30%"></span></span><span>menor</span></div><p class="cap">Comparado con la visión humana</p></div>
+        <ul><li>Visión dicromática: distinguen bien azules y amarillos; rojos y verdes, peor.</li><li>El tapetum lucidum, el brillo de sus ojos de noche, multiplica la sensibilidad con poca luz.</li><li>Un gesto brusco puede asustar más que un sonido.</li></ul>
+        <a class="more inl" href="https://ritaetologia.wordpress.com/" target="_blank" rel="noopener">Más en el blog</a></article>
+    </div>
+    <p class="refs">Referencias: Heffner HE (1983) Hearing in large and small dogs: absolute thresholds and size of the tympanic membrane. <i>Behavioral Neuroscience</i> 97:310–318. Heffner RS, Heffner HE (1985) Hearing range of the domestic cat. <i>Hearing Research</i> 19:85–88. Miller PE, Murphy CJ (1995) Vision in dogs. <i>JAVMA</i> 207:1623–1634. Las cifras son aproximadas y varían según la raza, el individuo y el método de medida.</p></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- LECTURAS -->
+<section class="panel" tabindex="-1" id="p-lecturas" data-title="Artículos y blog" aria-label="Artículos y blog">
+  <div class="top"><span class="where">Artículos y blog</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Divulgación para familias.</div>
+      <div><h2>Para leer con calma</h2>
+      <p class="lead">Artículos prácticos y entradas del blog. Rita también ha publicado en la Revista Argos, en educacioncanina.es y en la sección de mascotas de la revista Nou Palafrugell.</p></div></div>
+    <div class="row"><div class="m">Artículos en su web</div>
+      <ul class="links">
+        <li><a href="https://www.ritaetologia.com/art%C3%ADculos/miedos-y-fobias-a-ruidos" target="_blank" rel="noopener"><b>Miedos y fobias a ruidos</b><small>Petardos, tormentas y cómo ayudarles.</small></a></li>
+        <li><a href="https://www.ritaetologia.com/art%C3%ADculos/juguetes-interactivos" target="_blank" rel="noopener"><b>Juguetes interactivos</b><small>Enriquecimiento ambiental a través del olfato.</small></a></li>
+        <li><a href="https://www.ritaetologia.com/art%C3%ADculos/c%C3%B3mo-habituar-a-tu-animal-al-permanecer-en-un-transport%C3%ADn" target="_blank" rel="noopener"><b>Cómo habituarle al transportín</b><small>Viajes y visitas al veterinario con menos estrés.</small></a></li>
+        <li><a href="https://www.ritaetologia.com/noticias" target="_blank" rel="noopener"><b>Noticias</b><small>Su estancia en la SPCA de San Francisco, foros y cursos.</small></a></li>
+      </ul></div>
+    <div class="row"><div class="m">El blog de ritaetologia.com</div>
+      <ul class="links">
+        <li><a href="https://ritaetologia.wordpress.com/" target="_blank" rel="noopener"><b>¡Mi gato lo rasca todo!</b><small>Rascar es normal: cómo redirigirlo.</small></a></li>
+        <li><a href="https://ritaetologia.wordpress.com/" target="_blank" rel="noopener"><b>¿Nuevo gato en casa?</b><small>Presentaciones entre gatos, paso a paso.</small></a></li>
+        <li><a href="https://ritaetologia.wordpress.com/" target="_blank" rel="noopener"><b>¡Cariño, he escondido a los perros!</b><small>Otra entrada del blog.</small></a></li>
+        <li><a href="https://www.facebook.com/ritaetologia" target="_blank" rel="noopener"><b>Facebook</b><small>Novedades y consejos en facebook.com/ritaetologia.</small></a></li>
+      </ul></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- RITA -->
+<section class="panel" tabindex="-1" id="p-rita" data-title="Rita Campos" aria-label="Rita Campos">
+  <div class="top"><span class="where">Rita Campos</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="rita">
+      <figure class="portrait"><div class="frame"><img src="assets/img/rita.webp" loading="lazy" width="423" height="725" decoding="async" alt="Rita Campos, veterinaria etóloga"></div><figcaption>Rita Campos, veterinaria etóloga.</figcaption></figure>
+      <div>
+        <h2>Rita Campos</h2>
+        <p class="role">Licenciada en Veterinaria por la Universidad de Santiago de Compostela y máster en Etología Aplicada por la Universidad Autónoma de Barcelona.</p>
+        <blockquote>«Eres responsable para siempre de lo que has domesticado.»<cite>Antoine de Saint-Exupéry, la frase con la que abre su web</cite></blockquote>
+      </div>
+    </div>
+    <div class="row"><div class="m">Quién es</div>
+      <div><p class="p">Rita es veterinaria especializada en etología clínica, la rama de la medicina que diagnostica y trata los problemas de conducta de los animales de compañía. Se licenció en la Facultad de Veterinaria de Lugo y completó el máster en la UAB en 2007.</p>
+      <p class="p">Trabajó como etóloga y educadora canina en Bon Gos (Girona) de 2007 a 2010. Después amplió formación en Madrid con Pablo Hernández (Etología Veterinaria) y en la Clínica del Comportamiento de la Universidad Complutense, y en 2013 hizo una estancia en la <strong>San Francisco SPCA</strong>.</p>
+      <p class="p">En 2011 fundó <strong>Rita Etología</strong> en Galicia. Ha impartido once cursos y ponencias, entre ellos los congresos de etología clínica de la Facultad de Veterinaria de Lugo y las jornadas del grupo de etología de AVEPA, y ha asistido a más de cuarenta cursos, seminarios y congresos. Es socia de AVEPA y miembro del <strong>GEMCA</strong>.</p></div></div>
+    <div class="row"><div class="m">Se ha formado con</div>
+      <p class="p">Grisha Stewart, Emily Larlham, Emma Parsons, Claudia Fugazza, Ádám Miklósi, Roger Abrantes, Monique de Roeck, Xavier Manteca, Virginia Gallego, Carlos A. López, Pablo Hernández, Pere Saavedra, Fernando Silva, Jaime Vidal, Brenda Crawley, Kim Moeller, Erika Slovikoski, Miquel Llorente y Javier Astorga, entre otros referentes del comportamiento y el entrenamiento animal.</p></div>
+    <div class="row"><div class="m">Estancia en el extranjero<small>San Francisco, California, 2013.</small></div>
+      <div class="sf">
+        <div class="map" id="sfmap"></div>
+        <div><h3>San Francisco SPCA</h3>
+          <p class="p">De mayo a julio de 2013 Rita se formó en la San Francisco SPCA, una de las sociedades protectoras más antiguas de Estados Unidos, fundada en 1868: clases de adiestramiento y manejo de perros y gatos, socialización, paseos y clases para el público.</p>
+          <p class="p">En junio y julio asistió a consultas y sesiones de modificación de conducta en su hospital con la Dra. Berger, diplomada por el American College of Veterinary Behaviorists.</p>
+          <p class="linksline"><a class="inl" href="https://www.sfspca.org" target="_blank" rel="noopener">sfspca.org</a><a class="inl" href="https://www.google.com/maps/search/?api=1&query=San+Francisco+SPCA+Mission+Campus" target="_blank" rel="noopener">Ver en el mapa</a><a class="inl" href="https://www.dacvb.org" target="_blank" rel="noopener">American College of Veterinary Behaviorists</a><a class="inl" href="https://www.ritaetologia.com/noticias/periodo-de-voluntariado-y-formaci%C3%B3n-spca-san-francisco" target="_blank" rel="noopener">Su crónica de la estancia</a></p></div>
+      </div></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- TRAYECTORIA -->
+<section class="panel" tabindex="-1" id="p-trayectoria" data-title="Trayectoria" aria-label="Trayectoria">
+  <div class="top"><span class="where">Trayectoria</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Currículum completo, de 2002 a 2023.<small><a class="inl" href="https://www.ritaetologia.com/sobre-m%C3%AD/curr%C3%ADculum-completo" target="_blank" rel="noopener">Ver la fuente</a></small></div>
+      <div><h2>Dos décadas observando</h2>
+      <p class="lead">Formación académica, docencia, estancias y formación continuada, año a año. Toca un tipo para ver solo ese; tócalo otra vez para volver a verlo todo.</p></div></div>
+    <div style="padding-top:clamp(40px,7vh,70px)"><div class="legend" id="legend"></div><div id="timeline"></div></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- GEMCA -->
+<section class="panel" tabindex="-1" id="p-gemca" data-title="Especialidad y GEMCA" aria-label="Especialidad y GEMCA">
+  <div class="top"><span class="where">Especialidad y GEMCA</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Medicina del comportamiento, una especialidad veterinaria.</div>
+      <div><h2>La etología clínica es medicina</h2>
+      <p class="lead">No es adiestramiento. Rita forma parte del grupo que reúne en España a los veterinarios dedicados a la conducta animal.</p></div></div>
+    <div class="row"><div class="m">Qué es el GEMCA</div>
+      <p class="statement">El Grupo de Especialidad en Medicina del Comportamiento y Bienestar Animal de AVEPA, la Asociación de Veterinarios Españoles Especialistas en Pequeños Animales.</p></div>
+    <div class="row"><div class="m">Lo que conviene saber</div>
+      <div class="prose3">
+        <div><h3>De GrETCA a GEMCA</h3><p>Nació como Grupo de Etología Clínica de AVEPA (GrETCA). En 2013 pasó de grupo de trabajo a grupo de especialidad y después adoptó su nombre actual. Organiza congresos, formación continuada, un boletín científico y un sistema de acreditación.</p></div>
+        <div><h3>Qué significa para ti</h3><p>Un miembro del grupo se forma de manera continuada en la especialidad, trabaja con protocolos actualizados y sigue el enfoque que defiende el grupo: educar potenciando las conductas deseables, sin métodos aversivos.</p></div>
+        <div><h3>Rita en el grupo</h3><p>Socia de AVEPA y miembro del GEMCA. Fue ponente en las Jornadas GRETCA de 2021, en un monográfico de modificación de conducta, y en 2015 el Boletín de Etología del grupo presentó a Rita Etología en su sección de centros de etología.</p></div>
+      </div></div>
+    <div class="row"><div class="m">Para saber más</div>
+      <ul class="links">
+        <li><a href="https://gemca.org" target="_blank" rel="noopener"><b>GEMCA</b><small>Web del grupo: artículos para familias, posicionamientos y noticias.</small></a></li>
+        <li><a href="https://avepa.org" target="_blank" rel="noopener"><b>AVEPA</b><small>La asociación de veterinarios especialistas en pequeños animales.</small></a></li>
+        <li><a href="https://gemca.org/wp-content/uploads/2016/07/BoletinGretcaN%C2%BA17.pdf" target="_blank" rel="noopener"><b>Boletín de Etología, número 17 (2015)</b><small>Incluye a Rita Etología entre los centros de etología.</small></a></li>
+        <li><a href="https://dialnet.unirioja.es/descarga/articulo/9706397.pdf" target="_blank" rel="noopener"><b>Posicionamiento del GEMCA sobre la socialización del perro</b><small>Publicado en Badajoz Veterinaria, número 34 (2024).</small></a></li>
+        <li><a href="https://gretca.com/" target="_blank" rel="noopener"><b>GRETCA</b><small>Enlace que recomienda en su web.</small></a></li>
+        <li><a href="https://www.ritaetologia.com/enlaces" target="_blank" rel="noopener"><b>Más enlaces recomendados</b><small>Certusvet, Perriturismo, Centro Kennels y otros recursos.</small></a></li>
+      </ul></div>
+    <div class="row"><div class="m">Otras asociaciones</div>
+      <p class="p">Miembro fundador de <strong>AEPA Catalunya</strong>, la Asociación Española de Perros de Asistencia, de la que fue secretaria entre 2008 y 2010. En esos años trabajó también como guía canina en terapias asistidas con perros.</p></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- PROXIMO -->
+<section class="panel" tabindex="-1" id="p-proximo" data-title="Próximamente" aria-label="Próximamente">
+  <div class="top"><span class="where">Próximamente</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">Secciones en preparación.</div>
+      <div><h2>Lo que viene</h2>
+      <p class="lead">Espacios pensados para que la web siga creciendo. Se irán completando con material de Rita.</p></div></div>
+    <div class="row"><div class="m">En preparación</div>
+      <ul class="soon">
+        <li><h3>Casos que salieron bien</h3><p>Historias reales, con permiso de las familias: el problema, el diagnóstico y cómo evolucionó. Su web ya tiene una sección de pacientes de la que partir.</p></li>
+        <li><h3>Calendario de clases para cachorros</h3><p>Próximos grupos, plazas libres e inscripción en línea.</p></li>
+        <li><h3>Lo que dicen las familias</h3><p>Opiniones de tutores, con su nombre y el de su animal.</p></li>
+        <li><h3>Ponencias y publicaciones</h3><p>Resúmenes y diapositivas de sus charlas en los congresos de etología clínica de Lugo y en las jornadas de AVEPA.</p></li>
+        <li><h3>Preguntas frecuentes</h3><p>Cuánto dura la consulta, qué preparar, tarifas, desplazamientos y consultas online.</p></li>
+        <li><h3>Guías para descargar</h3><p>Fichas breves: llegada de un cachorro, un gato nuevo en casa, petardos, el transportín.</p></li>
+      </ul></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="panel" tabindex="-1" id="p-contacto" data-title="Contacto" aria-label="Contacto">
+  <div class="top"><span class="where">Contacto</span><button class="close" data-close>Cerrar <i></i></button></div>
+  <div class="page">
+    <div class="row title"><div class="m">En toda Galicia, a domicilio y online.</div>
+      <div><h2>Hablemos de vuestro animal</h2></div></div>
+    <div class="row"><div class="m">Escríbeme o llámame</div>
+      <div class="cbig">
+        <div><small>Correo</small><a href="mailto:ritaetologia@gmail.com">ritaetologia@gmail.com</a></div>
+        <div><small>Teléfono</small><a href="tel:+34662456737">662 456 737</a></div>
+        <div><small>WhatsApp y Facebook</small><a href="https://wa.me/34662456737" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.facebook.com/ritaetologia" target="_blank" rel="noopener" style="margin-left:.4em">Facebook</a></div>
+      </div></div>
+    <div class="row"><div class="m">O cuéntame qué pasa<small>Se abrirá tu correo con el mensaje preparado. Esta web no guarda ningún dato.</small></div>
+      <form class="cf" id="cf">
+        <div class="two"><label><span>Tu nombre</span><input name="n" required autocomplete="name"></label><label><span>Teléfono</span><input name="t" inputmode="tel" autocomplete="tel"></label></div>
+        <div class="two"><label><span>Especie</span><select name="e"><option>Perro</option><option>Gato</option><option>Otro</option></select></label><label><span>Nombre y edad del animal</span><input name="a"></label></div>
+        <label><span>Qué necesitas</span><select name="m"><option>Consulta de etología clínica</option><option>Modificación de conducta</option><option>Educación canina</option><option>Clases para cachorros</option><option>Elección del perro o gato</option><option>Adaptación al hogar</option></select></label>
+        <label><span>¿Qué está pasando?</span><textarea name="d" placeholder="Desde cuándo, en qué situaciones, qué habéis probado…"></textarea></label>
+        <div class="send"><button class="btn solid" type="submit">Preparar el correo</button></div>
+      </form></div>
+    <div class="pager"></div><div class="foot"><span>Rita Etología, Rita Campos</span><span>ritaetologia@gmail.com · 662 456 737</span></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/intro.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

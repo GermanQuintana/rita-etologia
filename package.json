@@ -1,0 +1,13 @@
+{
+  "name": "rita-etologia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web de Rita Etología: medicina del comportamiento para perros y gatos",
+  "scripts": {
+    "start": "node tests/server.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
